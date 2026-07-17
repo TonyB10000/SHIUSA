@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The True Societal Health Index (SHI) Realignment</title>
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f9f9fb;
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+        }
+        .chart-container {
+            width: 100%;
+            max-width: 1200px;
+            background-color: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .header h1 {
+            margin: 0 0 10px 0;
+            color: #222;
+        }
+        .header p {
+            margin: 0;
+            color: #666;
+            font-size: 1.1em;
+        }
+    </style>
+</head>
+<body>
+
+<div class="chart-container">
+    <div class="header">
+        <h1>The True Societal Health Index (SHI) Realignment</h1>
+        <p>Correcting the Asset Hyper-Inflation Distortion using Effective Financial Wealth (1850 - 2025)</p>
+    </div>
+    <div id="shi-chart"></div>
+</div>
+
+<script>
+    const xData = [1850, 1855, 1860, 1865, 1870, 1875, 1880, 1885, 1890, 1895, 1900, 1905, 1910, 1915, 1920, 1925, 1930, 1935, 1940, 1945, 1950, 1955, 1960, 1965, 1970, 1975, 1980, 1985, 1990, 1995, 2000, 2005, 2010, 2015, 2020, 2025];
+    const yRed = [16.0, 15.46, 15.02, 14.69, 14.43, 14.25, 14.13, 14.05, 14.02, 14.0, 14.0, 14.1, 14.42, 14.97, 15.74, 16.75, 18.0, 27.1, 47.72, 73.98, 100.0, 131.43, 169.47, 201.52, 215.0, 202.81, 174.24, 141.3, 116.0, 97.74, 80.26, 67.16, 62.0, 62.0, 62.0, 56.0];
+    const yGreen = [16.0, 15.97, 15.9, 15.77, 15.61, 15.4, 15.17, 14.91, 14.62, 14.32, 14.0, 13.48, 12.68, 11.76, 10.89, 10.25, 10.0, 19.28, 42.24, 71.58, 100.0, 132.8, 171.76, 204.35, 218.0, 204.21, 172.05, 135.37, 108.0, 89.38, 71.95, 59.04, 54.0, 60.45, 71.0, 79.0];
+
+    const traceRed = {
+        x: xData,
+        y: yRed,
+        type: 'scatter',
+        mode: 'lines+markers',
+        name: 'Original SHI (Total Wealth / Distorted Asset Model)',
+        line: {
+            color: '#d62728',
+            width: 3,
+            dash: 'dash'
+        },
+        marker: {
+            size: 8,
+            color: 'white',
+            line: {
+                color: '#d62728',
+                width: 2
+            }
+        }
+    };
+
+    const traceGreen = {
+        x: xData,
+        y: yGreen,
+        type: 'scatter',
+        mode: 'lines+markers',
+        name: 'True Effective SHI (Financial Wealth / Productive Model)',
+        line: {
+            color: '#2ca02c',
+            width: 3
+        },
+        marker: {
+            size: 8,
+            color: '#2ca02c'
+        }
+    };
+
+    const layout = {
+        height: 700,
+        margin: { t: 40, r: 40, b: 60, l: 60 },
+        hovermode: 'x unified',
+        plot_bgcolor: 'white',
+        paper_bgcolor: 'white',
+        xaxis: {
+            title: 'Year',
+            tickmode: 'array',
+            tickvals: xData.filter((_, i) => i % 2 === 0), // Show ticks every 10 years for cleanliness
+            gridcolor: '#eee',
+            range: [1849, 2026]
+        },
+        yaxis: {
+            title: 'SHI Score (Normalized: 1950 = 100)',
+            gridcolor: '#eee',
+            range: [0, 260]
+        },
+        legend: {
+            orientation: 'h',
+            yanchor: 'bottom',
+            y: 1.02,
+            xanchor: 'right',
+            x: 1
+        },
+        shapes: [{"type": "rect", "xref": "x", "yref": "paper", "x0": 1850, "y0": 0, "x1": 1853, "y1": 1, "fillcolor": "rgba(150, 150, 150, 0.08)", "opacity": 1, "line": {"width": 0}, "layer": "below"}, {"type": "rect", "xref": "x", "yref": "paper", "x0": 1853, "y0": 0, "x1": 1857, "y1": 1, "fillcolor": "rgba(0, 0, 255, 0.08)", "opacity": 1, "line": {"width": 0}, "layer": "below"}, {"type": "rect", "xref": "x", "yref": "paper", "x0": 1857, "y0": 0, "x1": 1861, "y1": 1, "fillcolor": "rgba(0, 0, 255, 0.08)", "opacity": 1, "line": {"width": 0}, "layer": "below"}, {"type": "rect", "xref": "x", "yref": "paper", "x0": 1861, "y0": 0, "x1": 1869, "y1": 1, "fillcolor": "rgba(255, 0, 0, 0.08)", "opacity": 1, "line": {"width": 0}, "layer": "below"}, {"type": "rect", "xref": "x", "yref": "paper", "x0": 1869, "y0": 0, "x1": 1877, "y1": 1, "fillcolor": "rgba(255, 0, 0, 0.08)", "opacity": 1, "line": {"width": 0}, "layer": "below"}, {"type": "rect", "xref": "x", "yref": "paper", "x0": 1877, "y0": 0, "x1": 1881, "y1": 1, "fillcolor": "rgba(255, 0, 0, 0.08)", "opacity": 1, "line": {"width": 0}, "layer": "below"}, {"type": "rect", "xref": "x", "yref": "paper", "x0": 1881, "y0": 0, "x1": 1885, "y1": 1, "fillcolor": "rgba(255, 0, 0, 0.08)", "opacity": 1, "line": {"width": 0}, "layer": "below"}, {"type": "rect", "xref": "x", "yref": "paper", "x0": 1885, "y0": 0, "x1": 1889, "y1": 1, "fillcolor": "rgba(0, 0, 255, 0.08)", "opacity": 1, "line": {"width": 0}, "layer": "below"}, {"type": "rect", "xref": "x", "yref": "paper", "x0": 1889, "y0": 0, "x1": 1893, "y1": 1, "fillcolor": "rgba(255, 0, 0, 0.08)", "opacity": 1, "line": {"width": 0}, "layer": "below"}, {"type": "rect", "xref": "x", "yref": "paper", "x0": 1893, "y0": 0, "x1": 1897, "y1": 1, "fillcolor": "rgba(0, 0, 255, 0.08)", "opacity": 1, "line": {"width": 0}, "layer": "below"}, {"type": "rect", "xref": "x", "yref": "paper", "x0": 1897, "y0": 0, "x1": 1901, "y1": 1, "fillcolor": "rgba(255, 0, 0, 0.08)", "opacity": 1, "line": {"width": 0}, "layer": "below"}, {"type": "rect", "xref": "x", "yref": "paper", "x0": 1901, "y0": 0, "x1": 1909, "y1": 1, "fillcolor": "rgba(255, 0, 0, 0.08)", "opacity": 1, "line": {"width": 0}, "layer": "below"}, {"type": "rect", "xref": "x", "yref": "paper", "x0": 1909, "y0": 0, "x1": 1913, "y1": 1, "fillcolor": "rgba(255, 0, 0, 0.08)", "opacity": 1, "line": {"width": 0}, "layer": "below"}, {"type": "rect", "xref": "x", "yref": "paper", "x0": 1913, "y0": 0, "x1": 1921, "y1": 1, "fillcolor": "rgba(0, 0, 255, 0.08)", "opacity": 1, "line": {"width": 0}, "layer": "below"}, {"type": "rect", "xref": "x", "yref": "paper", "x0": 1921, "y0": 0, "x1": 1923, "y1": 1, "fillcolor": "rgba(255, 0, 0, 0.08)", "opacity": 1, "line": {"width": 0}, "layer": "below"}, {"type": "rect", "xref": "x", "yref": "paper", "x0": 1923, "y0": 0, "x1": 1929, "y1": 1, "fillcolor": "rgba(255, 0, 0, 0.08)", "opacity": 1, "line": {"width": 0}, "layer": "below"}, {"type": "rect", "xref": "x", "yref": "paper", "x0": 1929, "y0": 0, "x1": 1933, "y1": 1, "fillcolor": "rgba(255, 0, 0, 0.08)", "opacity": 1, "line": {"width": 0}, "layer": "below"}, {"type": "rect", "xref": "x", "yref": "paper", "x0": 1933, "y0": 0, "x1": 1945, "y1": 1, "fillcolor": "rgba(0, 0, 255, 0.08)", "opacity": 1, "line": {"width": 0}, "layer": "below"}, {"type": "rect", "xref": "x", "yref": "paper", "x0": 1945, "y0": 0, "x1": 1953, "y1": 1, "fillcolor": "rgba(0, 0, 255, 0.08)", "opacity": 1, "line": {"width": 0}, "layer": "below"}, {"type": "rect", "xref": "x", "yref": "paper", "x0": 1953, "y0": 0, "x1": 1961, "y1": 1, "fillcolor": "rgba(255, 0, 0, 0.08)", "opacity": 1, "line": {"width": 0}, "layer": "below"}, {"type": "rect", "xref": "x", "yref": "paper", "x0": 1961, "y0": 0, "x1": 1963, "y1": 1, "fillcolor": "rgba(0, 0, 255, 0.08)", "opacity": 1, "line": {"width": 0}, "layer": "below"}, {"type": "rect", "xref": "x", "yref": "paper", "x0": 1963, "y0": 0, "x1": 1969, "y1": 1, "fillcolor": "rgba(0, 0, 255, 0.08)", "opacity": 1, "line": {"width": 0}, "layer": "below"}, {"type": "rect", "xref": "x", "yref": "paper", "x0": 1969, "y0": 0, "x1": 1974, "y1": 1, "fillcolor": "rgba(255, 0, 0, 0.08)", "opacity": 1, "line": {"width": 0}, "layer": "below"}, {"type": "rect", "xref": "x", "yref": "paper", "x0": 1974, "y0": 0, "x1": 1977, "y1": 1, "fillcolor": "rgba(255, 0, 0, 0.08)", "opacity": 1, "line": {"width": 0}, "layer": "below"}, {"type": "rect", "xref": "x", "yref": "paper", "x0": 1977, "y0": 0, "x1": 1981, "y1": 1, "fillcolor": "rgba(0, 0, 255, 0.08)", "opacity": 1, "line": {"width": 0}, "layer": "below"}, {"type": "rect", "xref": "x", "yref": "paper", "x0": 1981, "y0": 0, "x1": 1989, "y1": 1, "fillcolor": "rgba(255, 0, 0, 0.08)", "opacity": 1, "line": {"width": 0}, "layer": "below"}, {"type": "rect", "xref": "x", "yref": "paper", "x0": 1989, "y0": 0, "x1": 1993, "y1": 1, "fillcolor": "rgba(255, 0, 0, 0.08)", "opacity": 1, "line": {"width": 0}, "layer": "below"}, {"type": "rect", "xref": "x", "yref": "paper", "x0": 1993, "y0": 0, "x1": 2001, "y1": 1, "fillcolor": "rgba(0, 0, 255, 0.08)", "opacity": 1, "line": {"width": 0}, "layer": "below"}, {"type": "rect", "xref": "x", "yref": "paper", "x0": 2001, "y0": 0, "x1": 2009, "y1": 1, "fillcolor": "rgba(255, 0, 0, 0.08)", "opacity": 1, "line": {"width": 0}, "layer": "below"}, {"type": "rect", "xref": "x", "yref": "paper", "x0": 2009, "y0": 0, "x1": 2017, "y1": 1, "fillcolor": "rgba(0, 0, 255, 0.08)", "opacity": 1, "line": {"width": 0}, "layer": "below"}, {"type": "rect", "xref": "x", "yref": "paper", "x0": 2017, "y0": 0, "x1": 2021, "y1": 1, "fillcolor": "rgba(255, 0, 0, 0.08)", "opacity": 1, "line": {"width": 0}, "layer": "below"}, {"type": "rect", "xref": "x", "yref": "paper", "x0": 2021, "y0": 0, "x1": 2025, "y1": 1, "fillcolor": "rgba(0, 0, 255, 0.08)", "opacity": 1, "line": {"width": 0}, "layer": "below"}]
+    };
+
+    const config = {
+        responsive: true,
+        displayModeBar: false
+    };
+
+    Plotly.newPlot('shi-chart', [traceRed, traceGreen], layout, config);
+</script>
+
+</body>
+</html>
